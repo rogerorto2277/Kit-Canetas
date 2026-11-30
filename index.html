@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kit Canetas · Dra. Patrícia Miranda</title>
+<meta name="description" content="Checklist de aplicação, diário de doses e guia de suplementos para quem usa canetas emagrecedoras. Por Dra. Patrícia Miranda.">
+<meta name="theme-color" content="#0F2E35">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kit Canetas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("fonts/inter-400.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("fonts/inter-600.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url("fonts/inter-700.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url("fonts/playfair-600.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:700;font-display:swap;src:url("fonts/playfair-700.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:600;font-display:swap;src:url("fonts/playfair-600-italic.woff2") format("woff2");}
+
+:root{
+  --pet:#0F2E35; --pet2:#17444E; --pet3:#091E23;
+  --esm:#1F7A5E; --esm-c:#E1F0EA;
+  --ouro:#C8A253; --ouro2:#9F7D32; --ouro-s:#FDF7EA; --ouro-c:#EBD595;
+  --al-f:#FFF3EB; --al-t:#A84218; --al-b:#E99B77;
+  --tinta:#1E272C; --suave:#53636B; --borda:rgba(15,46,53,.12);
+  --pag:#FDFBF7; --base:#F4EFE6;
+  --serif:"Playfair Display",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --grad:linear-gradient(135deg,#EBD595,#C8A253 50%,#9F7D32);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.55;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--esm)}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:linear-gradient(160deg,var(--pet3),var(--pet));color:#fff;
+  padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(200,162,83,.4)}
+.topo img{width:40px;height:40px;border-radius:10px;border:1px solid rgba(200,162,83,.6)}
+.topo b{display:block;font-family:var(--serif);font-size:1.05rem;line-height:1.15}
+.topo span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-c)}
+main{max-width:620px;margin:0 auto;padding:18px 16px 8px}
+h1,h2,h3{font-family:var(--serif);color:var(--pet);margin:0}
+h2{font-size:1.55rem;line-height:1.2;margin-bottom:.3rem}
+h2+.sub{margin:0 0 1rem;color:var(--suave);font-size:.92rem}
+h3{font-size:1.1rem;margin:1.3rem 0 .5rem}
+.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--esm);font-weight:700;margin:0 0 .3rem}
+
+/* cartões */
+.card{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 4px 14px rgba(15,46,53,.05)}
+.card.dark{background:linear-gradient(150deg,var(--pet3),var(--pet2));color:#fff;border-color:rgba(200,162,83,.45)}
+.card.dark h3{color:#fff}
+.card.ouro{background:linear-gradient(135deg,#FFFCF4,var(--ouro-s));border-color:rgba(200,162,83,.45)}
+.card.alerta{background:var(--al-f);border-color:var(--al-b);border-left:5px solid var(--al-t);color:var(--al-t);font-size:.9rem}
+.card.alerta strong{color:var(--al-t)}
+.card h3:first-child{margin-top:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.92rem;cursor:pointer;
+  background:linear-gradient(180deg,#E9D08F,#C8A253);color:var(--pet);box-shadow:0 6px 16px rgba(159,125,50,.28);min-height:46px}
+.btn.sec{background:#fff;border:1px solid var(--borda);color:var(--pet);box-shadow:none}
+.btn.pet{background:linear-gradient(135deg,var(--pet),var(--pet2));color:var(--ouro-c);border:1px solid rgba(200,162,83,.6)}
+.btn.sm{padding:8px 14px;min-height:38px;font-size:.82rem}
+.btn.full{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 auto}
+
+/* aba inferior */
+.abas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(9,30,35,.96);backdrop-filter:blur(8px);
+  border-top:1px solid rgba(200,162,83,.45);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.abas button{flex:1;background:none;border:0;color:rgba(255,255,255,.6);padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:.64rem;font-weight:600;letter-spacing:.04em;cursor:pointer;border-radius:12px}
+.abas button svg{width:22px;height:22px}
+.abas button.on{color:var(--ouro-c)}
+.abas button.on svg{filter:drop-shadow(0 0 6px rgba(235,213,149,.6))}
+
+/* início */
+.boas{display:flex;gap:14px;align-items:center}
+.boas img{width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:50% 16%;border:2px solid var(--ouro)}
+.boas p{margin:0;font-size:.9rem;color:rgba(255,255,255,.78)}
+.boas b{font-family:var(--serif);font-size:1.2rem;color:#fff;display:block;line-height:1.2}
+.passos{margin:0;padding-left:1.1rem;font-size:.9rem;color:var(--suave)}
+.passos li{margin-bottom:.35rem}
+.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.atalho{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:14px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(15,46,53,.05)}
+.atalho b{display:block;font-family:var(--serif);color:var(--pet);font-size:1.02rem}
+.atalho span{font-size:.78rem;color:var(--suave)}
+
+/* aplicação */
+.prox{display:flex;align-items:center;gap:14px}
+.prox .n{width:54px;height:54px;border-radius:50%;background:var(--grad);color:var(--pet3);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.5rem;font-weight:700;flex:none}
+.prox small{color:var(--ouro-c);letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;font-weight:700}
+.prox b{font-family:var(--serif);font-size:1.2rem;display:block;color:#fff}
+.prox p{margin:0;font-size:.82rem;color:rgba(255,255,255,.75)}
+.rodizio{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.rodizio div{border:1px solid var(--borda);border-radius:12px;padding:10px 4px;text-align:center;font-size:.72rem;background:#fff;color:var(--suave)}
+.rodizio div b{display:block;color:var(--pet);font-size:.78rem}
+.rodizio div.on{background:var(--pet);border-color:var(--ouro);color:var(--ouro-c)}
+.rodizio div.on b{color:#fff}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--borda);cursor:pointer;font-size:.93rem}
+.chk:last-child{border-bottom:0}
+.chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--ouro);flex:none;margin-top:1px;background:#fff;display:grid;place-content:center}
+.chk input:checked{background:var(--esm);border-color:var(--esm)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk input:checked+span{color:var(--suave);text-decoration:line-through;text-decoration-color:rgba(83,99,107,.5)}
+
+/* diário */
+.resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.resumo div{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:10px;text-align:center}
+.resumo b{display:block;font-family:var(--serif);font-size:1.3rem;color:var(--pet)}
+.resumo span{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.resumo .neg b{color:var(--esm)}
+.grafico{width:100%;height:auto;display:block}
+.sem{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(15,46,53,.05)}
+.sem-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sem-top b{font-family:var(--serif);font-size:1.15rem;color:var(--pet)}
+.sem-top button{background:none;border:0;color:var(--al-t);font-size:.78rem;font-weight:600;cursor:pointer;padding:6px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.campos label{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ouro2);font-weight:700}
+.campos .l{grid-column:1/-1}
+.campos input,.campos select,.campos textarea{width:100%;margin-top:3px;padding:10px 12px;border:1px solid var(--borda);border-radius:10px;background:var(--pag);font-size:16px;color:var(--tinta)}
+.campos textarea{min-height:64px;resize:vertical}
+.campos input:focus,.campos select:focus,.campos textarea:focus{outline:2px solid var(--ouro);outline-offset:1px}
+
+/* alimentos / suplementos */
+.lista{margin:0;padding:0;list-style:none}
+.lista li{padding:10px 0;border-bottom:1px solid var(--borda);font-size:.92rem}
+.lista li:last-child{border-bottom:0}
+.lista li b{color:var(--pet)}
+.lista li span{display:block;color:var(--suave);font-size:.84rem}
+.verde{border-top:4px solid var(--esm)} .verde h3{color:var(--esm)}
+.verm{border-top:4px solid var(--al-t)} .verm h3{color:var(--al-t)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--borda);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:.85rem;color:var(--pet);cursor:pointer}
+.chip.on{background:var(--pet);color:var(--ouro-c);border-color:var(--ouro)}
+.bloco-t{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-family:var(--serif);font-weight:700;color:var(--pet);font-size:1.05rem}
+.bloco-t::after{content:"";flex:1;height:1px;background:rgba(200,162,83,.5)}
+.selo{font-family:var(--sans);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
+.selo.rx{background:var(--al-f);color:var(--al-t);border:1px solid var(--al-b)}
+.selo.supl{background:var(--esm-c);color:var(--esm);border:1px solid rgba(31,122,94,.3)}
+.selo.nat{background:var(--ouro-s);color:var(--ouro2);border:1px solid rgba(200,162,83,.45)}
+.item{background:#fff;border:1px solid var(--borda);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.item summary{list-style:none;padding:13px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item summary::-webkit-details-marker{display:none}
+.item summary b{font-family:var(--serif);color:var(--pet);font-size:1.02rem;display:block;line-height:1.2}
+.item summary small{color:var(--suave);font-size:.76rem}
+.item summary::after{content:"+";font-size:1.4rem;color:var(--ouro2);flex:none;line-height:1}
+.item[open] summary::after{content:"–"}
+.item .det{padding:0 14px 14px;font-size:.88rem;border-top:1px dashed var(--borda)}
+.det dl{margin:10px 0 0}
+.det dt{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro2);font-weight:700;margin-top:10px}
+.det dd{margin:2px 0 0}
+.det dd.at{color:var(--al-t)}
+.faixa{border-radius:12px;padding:12px 14px;font-size:.84rem;margin:14px 0;background:var(--al-f);border:1px solid var(--al-b);border-left:5px solid var(--al-t);color:var(--al-t)}
+.faixa.ok{background:var(--esm-c);border-color:rgba(31,122,94,.35);border-left-color:var(--esm);color:#14573F}
+.faixa b{color:inherit}
+
+/* meu quadro */
+.meu{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:12px;margin-bottom:10px}
+.meu .campos{grid-template-columns:1fr 1fr}
+.vazio{text-align:center;color:var(--suave);font-size:.88rem;padding:16px 8px}
+
+.rodape{text-align:center;font-size:.72rem;color:var(--suave);padding:18px 10px 10px}
+.rodape a{color:var(--esm);font-weight:600;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--pet);color:#fff;padding:10px 18px;border-radius:999px;font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:50;border:1px solid var(--ouro)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media print{
+  .topo,.abas,.btn,.toast,.sem-top button{display:none!important}
+  body{background:#fff;padding:0}
+  .card,.sem,.item{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <img src="img/logo-pm.jpg" alt="Dra. Patrícia Miranda">
+  <div><b>Kit Canetas</b><span>Dra. Patrícia Miranda</span></div>
+</header>
+
+<main id="tela"></main>
+
+<nav class="abas" id="abas" aria-label="Seções do app"></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================== DADOS ============================== */
+var LOCAIS = ['Barriga (direita)','Barriga (esquerda)','Coxa direita','Coxa esquerda'];
+
+var ANTES = [
+  'Tirar a caneta da geladeira 15 a 20 minutos antes',
+  'Lavar bem as mãos com água e sabão',
+  'Conferir se a medicação está límpida e incolor',
+  'Rosquear agulha estéril nova e retirar o protetor',
+  'Conferir no visor a dose exata prescrita'
+];
+var DURANTE = [
+  'Limpar a pele com algodão e álcool 70%',
+  'Inserir a agulha reta, a 90 graus na pele',
+  'Pressionar o botão até o fim (o marcador volta ao 0)',
+  'Contar mentalmente até 6 antes de soltar',
+  'Puxar a agulha suavemente, sem esfregar o local'
+];
+
+var AMIGOS = [
+  ['Ovos mexidos, cozidos ou pochê','Proteína de alta absorção e digestão fácil.'],
+  ['Peito de frango desfiado e peixes brancos','Carnes magras que não pesam no estômago.'],
+  ['Iogurte grego natural / whey isolado','Facilita bater a meta proteica sem enjoo.'],
+  ['Abobrinha, chuchu, cenoura cozida','Vegetais de digestão suave.'],
+  ['Chá de gengibre, hortelã e água de coco','Reposição de líquidos e alívio gástrico.']
+];
+var INIMIGOS = [
+  ['Frituras, carnes gordas e bacon','Causam refluxo imediato e náusea prolongada.'],
+  ['Bebidas com gás e refrigerantes','Dilatam o estômago, que já esvazia devagar.'],
+  ['Molhos pesados, creme de leite e maionese','Fermentação gástrica incômoda.'],
+  ['Doces concentrados em jejum','Podem causar tontura e mal-estar rápido.'],
+  ['Grandes volumes em uma só refeição','Fracione sempre em pequenas porções.']
+];
+
+/* tipos: nat = hábito/alimento, supl = suplemento/venda livre, rx = prescrição */
+var EFEITOS = [
+ {id:'nausea', nome:'Náusea', titulo:'Náusea e enjoo',
+  porque:'O esvaziamento do estômago fica mais lento e a comida demora a descer. Quase sempre melhora em poucos dias após cada ajuste de dose.',
+  itens:[
+   {t:'nat', n:'Gengibre', s:'chá, balas ou cápsulas', p:'Reduz o enjoo e acalma as contrações do estômago.', d:'Chá fresco após as refeições; cápsulas até cerca de 1 g/dia, fracionado.', a:'Em doses altas pode causar azia. Cuidado com anticoagulantes.'},
+   {t:'nat', n:'Porções pequenas', s:'5 a 6 refeições', p:'Evita sobrecarga de um estômago que esvazia devagar.', d:'Pare no primeiro sinal de conforto.', a:'Evite deitar logo após comer.'},
+   {t:'nat', n:'Líquidos gelados', s:'em pequenos goles', p:'Mantém a hidratação sem encher o estômago.', d:'Entre as refeições, não junto.', a:'Evite bebidas gasosas e doces.'},
+   {t:'supl', n:'Vitamina B6', s:'piridoxina', p:'Usada como apoio no enjoo; a evidência com as canetas é limitada.', d:'10 a 25 mg, 2 a 3 vezes ao dia, sob orientação.', a:'Doses altas por tempo prolongado podem causar neuropatia.'},
+   {t:'supl', n:'Eletrólitos', s:'sais de reidratação', p:'Repõem sódio e potássio quando o enjoo reduz a ingestão de líquidos.', d:'1 sachê diluído, em goles, ao longo do dia.', a:'Hipertensas e renais crônicas: peça orientação.'},
+   {t:'rx', n:'Ondansetrona', s:'antiemético', p:'Alívio da náusea mais intensa.', d:'4 a 8 mg, em geral sob demanda.', a:'Pode piorar a constipação e interferir no ritmo cardíaco (QT).'},
+   {t:'rx', n:'Domperidona', s:'procinético', p:'Ajuda o estômago a esvaziar e reduz o enjoo.', d:'10 mg antes das refeições, por curto período.', a:'Evitar em cardiopatas e com outros remédios que alteram o QT.'},
+   {t:'rx', n:'Metoclopramida', s:'procinético', p:'Alternativa para enjoo e sensação de estômago cheio.', d:'10 mg, no máximo 3 vezes ao dia, uso curto.', a:'Pode causar sonolência e agitação. Não usar por longos períodos.'}
+  ],
+  alerta:'Vômitos que não param, impossibilidade de beber líquidos, tontura ao levantar ou urina muito escura pedem atendimento. Não aumente a dose da caneta enquanto o enjoo não estiver controlado.'},
+
+ {id:'intestino', nome:'Intestino', titulo:'Intestino preso',
+  porque:'O trânsito intestinal desacelera, come-se menos fibra e bebe-se menos água. A prevenção começa já na primeira semana.',
+  itens:[
+   {t:'nat', n:'Água', s:'hidratação', p:'Amolece as fezes e dá efeito às fibras.', d:'35 a 40 mL por kg de peso ao dia.', a:'Restrição de líquidos (cardíacas, renais): falar com o médico.'},
+   {t:'nat', n:'Kiwi, mamão, ameixa', s:'frutas laxativas', p:'Fibras e compostos que estimulam o intestino.', d:'2 kiwis ao dia ou 3 a 4 ameixas.', a:'Em excesso podem causar gases e cólicas.'},
+   {t:'nat', n:'Caminhada', s:'movimento', p:'Estimula o movimento natural do intestino.', d:'20 a 30 minutos por dia.', a:'Comece devagar se estiver sedentária.'},
+   {t:'supl', n:'Psyllium', s:'fibra solúvel', p:'Forma massa fecal macia e regula o trânsito.', d:'5 a 10 g/dia em 250 a 300 mL de água.', a:'Sem água suficiente piora a constipação. Separe de outros remédios por 2 h.'},
+   {t:'supl', n:'Magnésio', s:'citrato ou glicinato', p:'Atrai água para o intestino e ajuda em cãibras e sono.', d:'200 a 400 mg de magnésio elementar, à noite.', a:'Doença renal: evitar. Pode causar diarreia. Separar do ferro.'},
+   {t:'supl', n:'Probióticos', s:'cepas de Lactobacillus e Bifidobacterium', p:'Podem ajudar o conforto e o ritmo intestinal.', d:'Conforme o rótulo.', a:'Evidência modesta. Imunossuprimidas: perguntar antes.'},
+   {t:'rx', n:'Macrogol (PEG)', s:'laxante osmótico', p:'Primeira escolha quando a dieta não basta.', d:'1 a 2 sachês ao dia, dissolvidos em água.', a:'Boa segurança no uso contínuo, com orientação.'},
+   {t:'rx', n:'Lactulose', s:'laxante osmótico', p:'Alternativa osmótica.', d:'10 a 20 mL ao dia.', a:'Pode causar gases e distensão.'},
+   {t:'rx', n:'Bisacodil', s:'laxante estimulante', p:'Resgate pontual quando passam dias sem evacuar.', d:'5 a 10 mg à noite, de forma eventual.', a:'Não usar por longos períodos. Evite laxantes de ervas (sene) contínuos.'}
+  ],
+  alerta:'Mais de 5 dias sem evacuar, barriga muito inchada e dolorida, vômitos ou sangue nas fezes: procure atendimento. Dor intensa no abdome alto também exige avaliação.'},
+
+ {id:'refluxo', nome:'Refluxo', titulo:'Refluxo e arrotos amargos',
+  porque:'Com o estômago esvaziando devagar, o conteúdo tem mais chance de voltar ao esôfago, sobretudo ao deitar logo após comer.',
+  itens:[
+   {t:'nat', n:'Jantar cedo', s:'tempo para esvaziar', p:'Dá tempo de o estômago esvaziar antes de deitar.', d:'2h30 a 3 h entre a última refeição e dormir.', a:'Evite refeições grandes à noite.'},
+   {t:'nat', n:'Cabeceira elevada', s:'15 a 20 cm', p:'A gravidade ajuda a manter o conteúdo no estômago.', d:'Elevar com calço sob os pés da cabeceira.', a:'Travesseiros extras não resolvem: dobram o tronco.'},
+   {t:'nat', n:'Reduzir gatilhos', s:'café, álcool, chocolate, frituras, menta', p:'Esses itens pioram o refluxo.', d:'Testar a retirada por 2 semanas.', a:'Cigarro também agrava o quadro.'},
+   {t:'supl', n:'Alginato com antiácido', s:'venda livre', p:'Forma uma barreira que segura o conteúdo no estômago.', d:'Após as refeições e ao deitar, conforme a bula.', a:'Contém sódio: hipertensas devem conferir o rótulo.'},
+   {t:'supl', n:'Antiácidos', s:'hidróxido de alumínio/magnésio, carbonato de cálcio', p:'Alívio rápido e pontual da azia.', d:'Quando necessário, conforme a bula.', a:'Atrapalham a absorção de outros remédios: espaçar por 2 h.'},
+   {t:'rx', n:'Omeprazol / esomeprazol', s:'inibidores da bomba', p:'Reduzem a acidez quando o refluxo é frequente.', d:'20 mg em jejum, em ciclos de 2 a 8 semanas.', a:'Uso prolongado reduz a absorção de B12, ferro e magnésio, que impactam o cabelo.'},
+   {t:'rx', n:'Famotidina', s:'bloqueador H2', p:'Opção para sintomas noturnos e uso pontual.', d:'20 mg à noite, conforme prescrição.', a:'Ajustar a dose em doença renal.'}
+  ],
+  alerta:'Dor no peito, dificuldade ou dor ao engolir, vômitos com sangue, fezes escuras ou emagrecimento muito rápido: não trate sozinha, procure o médico.'},
+
+ {id:'cabelo', nome:'Cabelo', titulo:'Queda de cabelo',
+  porque:'Suplementar sem dosar é adivinhar. Peça ferritina, zinco, vitamina D, B12 e TSH e só reponha o que estiver baixo. A base de tudo continua sendo a proteína (1,6 a 2,0 g/kg).',
+  itens:[
+   {t:'supl', n:'Ferro', s:'bisglicinato ou quelato', p:'Ferritina baixa é a causa mais tratável. Meta de 50 a 70 ng/mL.', d:'30 a 60 mg de ferro elementar, em dias alternados, com vitamina C.', a:'Só com exame. Pode constipar; separar de cálcio e magnésio.'},
+   {t:'supl', n:'Zinco', s:'', p:'Participa do crescimento do fio e da cicatrização do folículo.', d:'10 a 30 mg/dia por tempo limitado.', a:'Doses altas e prolongadas reduzem o cobre. Pode causar enjoo em jejum.'},
+   {t:'supl', n:'Vitamina D', s:'', p:'Envolvida no ciclo do folículo e na saúde óssea.', d:'Dose conforme a dosagem sérica (25-OH).', a:'Excesso é tóxico. Não repita doses altas sem exame.'},
+   {t:'supl', n:'Vitamina B12', s:'', p:'Baixa em quem come menos carne e em quem usa inibidor de bomba.', d:'Em geral 500 a 1.000 mcg/dia, oral ou sublingual.', a:'Dosar antes. Níveis normais não precisam de reposição.'},
+   {t:'supl', n:'Biotina', s:'', p:'Apoio à queratina. Benefício claro apenas na carência.', d:'2,5 a 5 mg/dia, se orientada.', a:'Interfere em exames (TSH, troponina e outros). Suspender 2 a 3 dias antes de coletar.'},
+   {t:'supl', n:'Ômega 3', s:'EPA + DHA', p:'Anti-inflamatório e apoio à saúde do couro cabeludo.', d:'1 a 2 g/dia de EPA + DHA, com refeição.', a:'Cuidado com anticoagulantes. Pode causar arroto com gosto de peixe.'},
+   {t:'supl', n:'Colágeno hidrolisado', s:'', p:'Fonte de aminoácidos; não substitui a meta proteica.', d:'10 g/dia.', a:'Evidência modesta para o cabelo.'},
+   {t:'rx', n:'Minoxidil tópico', s:'solução ou espuma', p:'Estimula a entrada do fio na fase de crescimento.', d:'Conforme prescrição, 1 a 2 vezes ao dia no couro cabeludo.', a:'Pode haver queda inicial. Não usar na gestação. Avaliar o couro cabeludo antes.'}
+  ],
+  ok:'O eflúvio telógeno costuma regredir em 3 a 6 meses quando a ingestão se equilibra. Queda em placas, coceira intensa ou falhas definidas pedem avaliação dermatológica.'},
+
+ {id:'fadiga', nome:'Fadiga e músculo', titulo:'Fadiga, fraqueza e perda muscular',
+  porque:'Comer pouco reduz proteína, sódio, potássio e vitaminas. Sem proteína e treino de força, parte do peso perdido é músculo. Cansaço persistente também pode ser anemia ou tireoide.',
+  itens:[
+   {t:'supl', n:'Whey isolado', s:'ou proteína vegetal', p:'Ajuda a bater a meta proteica sem volume de comida.', d:'20 a 30 g por porção, 1 a 2 vezes ao dia.', a:'Prefira isolado se tiver desconforto com lactose. Doença renal: orientação.'},
+   {t:'supl', n:'Creatina monoidratada', s:'', p:'Apoia força e massa magra junto da musculação.', d:'3 a 5 g/dia, todos os dias.', a:'Pode reter líquido e elevar a creatinina sem lesão. Hidrate-se bem.'},
+   {t:'supl', n:'Eletrólitos', s:'sódio, potássio, magnésio', p:'Previnem tontura, cãibras e fraqueza.', d:'Água de coco, sais de reidratação ou combinações do rótulo.', a:'Hipertensas e renais: orientar antes.'},
+   {t:'supl', n:'Vitamina D e cálcio', s:'', p:'Proteção óssea durante o emagrecimento.', d:'Conforme exames e ingestão alimentar.', a:'Cálcio separado do ferro e da levotiroxina.'},
+   {t:'supl', n:'Multivitamínico', s:'', p:'Cobre lacunas quando a ingestão cai muito.', d:'1 dose ao dia, com refeição.', a:'Não substitui alimentação nem corrige carências graves.'},
+   {t:'nat', n:'Musculação', s:'2 a 3 vezes por semana', p:'É o estímulo que mais protege o músculo.', d:'Progressão de carga ao longo das semanas.', a:'Reduza a carga nos dias após aumento de dose, se houver tontura.'},
+   {t:'nat', n:'Proteína em toda refeição', s:'meta 1,6 a 2,0 g/kg', p:'Comece o prato por ela.', d:'25 a 30 g por refeição principal.', a:''},
+   {t:'nat', n:'Sono e ritmo', s:'7 a 8 horas', p:'Dormir mal aumenta a fadiga e a vontade de beliscar.', d:'Horário regular para dormir.', a:''}
+  ],
+  alerta:'Tontura intensa, desmaio, palpitações, urina muito escura ou cansaço que não melhora em duas semanas pedem consulta e exames (hemograma, ferritina, TSH, eletrólitos).'}
+];
+
+var INTERACOES = [
+  ['Anticoncepcional oral','A tirzepatida pode reduzir a absorção da pílula, em especial no início e a cada aumento de dose. Converse sobre método adicional (barreira) ou alternativas.'],
+  ['Levotiroxina','Tome em jejum, com água, 30 a 60 minutos antes do café. Ferro, cálcio e magnésio só 4 horas depois. Repita o TSH após mudanças de peso.'],
+  ['Biotina e exames','Pode alterar resultados de TSH, hormônios e troponina. Avise o laboratório e suspenda alguns dias antes da coleta.'],
+  ['Ferro, cálcio e magnésio','Competem pela absorção. Distribua em horários diferentes e use um item novo por vez.'],
+  ['Diabetes e hipoglicemia','Quem usa insulina ou sulfonilureias precisa ter a dose revista com o médico ao iniciar a caneta.'],
+  ['Fitoterápicos "emagrecedores"','Chás diuréticos, sene contínuo e queimadores de gordura somam efeitos colaterais e riscos. Evite sem orientação.']
+];
+var URGENCIAS = [
+  'Dor forte e contínua na parte alta do abdome, que pode irradiar para as costas, com ou sem vômitos.',
+  'Vômitos que não cessam ou impossibilidade de manter líquidos por mais de 24 horas.',
+  'Dor no lado direito do abdome, febre ou pele e olhos amarelados.',
+  'Reação alérgica: inchaço de lábios e face, falta de ar, urticária disseminada.',
+  'Desidratação importante: tontura ao ficar de pé, urina escassa e escura, boca muito seca.'
+];
+
+/* ============================== ESTADO ============================== */
+var CHAVE = 'kit-canetas-v1';
+var S = {checks:{}, diario:[], meus:[], rodizio:0, ultima:'', aba:'inicio', efeito:'nausea'};
+try { var salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (salvo) { for (var k in salvo) S[k] = salvo[k]; } } catch (e) {}
+function salvar(){ try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
+
+function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function aviso(msg){ var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(aviso.h); aviso.h = setTimeout(function(){ t.classList.remove('on'); }, 2200); }
+function fmtData(iso){ if (!iso) return ''; var p = iso.split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : iso; }
+function hojeISO(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+function somaDias(iso, n){ var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+
+/* ============================== ABAS ============================== */
+var ICONES = {
+  inicio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+  aplicacao:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>',
+  diario:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  alimentos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-3-7-2-7 3 0 5 4 10 7 10s7-5 7-10c0-5-5-6-7-3z"/><path d="M12 7c0-2 1-3 3-4"/></svg>',
+  suplementos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M10.2 7.6l5.6 7.8" transform="rotate(0)"/></svg>'
+};
+var ABAS = [['inicio','Início'],['aplicacao','Aplicação'],['diario','Diário'],['alimentos','Alimentos'],['suplementos','Suplementos']];
+
+function montarAbas(){
+  document.getElementById('abas').innerHTML = ABAS.map(function(a){
+    return '<button data-aba="' + a[0] + '" class="' + (S.aba === a[0] ? 'on' : '') + '">' + ICONES[a[0]] + a[1] + '</button>';
+  }).join('');
+}
+document.getElementById('abas').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return; ir(b.getAttribute('data-aba'));
+});
+function ir(aba){ S.aba = aba; salvar(); montarAbas(); desenhar(); window.scrollTo(0, 0); }
+
+/* ============================== TELAS ============================== */
+var promptInstalar = null;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); promptInstalar = e; if (S.aba === 'inicio') desenhar(); });
+
+function telaInicio(){
+  var prox = proximaInfo();
+  return '' +
+  '<div class="card dark"><div class="boas"><img src="img/retrato-dra.jpg" alt="Dra. Patrícia Miranda"><div><b>Olá! Este é o seu kit de acompanhamento</b><p>Criado pela Dra. Patrícia Miranda para você usar a caneta com segurança.</p></div></div></div>' +
+  '<div class="atalhos">' +
+    '<button class="atalho" data-ir="aplicacao"><b>Aplicação</b><span>Checklist e rodízio · ' + esc(prox.titulo) + '</span></button>' +
+    '<button class="atalho" data-ir="diario"><b>Diário</b><span>' + S.diario.length + ' semana(s) registrada(s)</span></button>' +
+    '<button class="atalho" data-ir="alimentos"><b>Alimentos</b><span>Amigos e inimigos</span></button>' +
+    '<button class="atalho" data-ir="suplementos"><b>Suplementos</b><span>Por efeito colateral</span></button>' +
+  '</div>' +
+  '<div class="card"><p class="eyebrow">Tenha no celular</p><h3 style="margin-top:0">Instale como aplicativo</h3>' +
+    '<ol class="passos"><li><b>iPhone (Safari):</b> toque em Compartilhar e em “Adicionar à Tela de Início”.</li>' +
+    '<li><b>Android (Chrome):</b> toque nos três pontinhos e em “Instalar aplicativo” ou “Adicionar à tela inicial”.</li>' +
+    '<li>Depois disso ele abre como um app e funciona <b>sem internet</b>.</li></ol>' +
+    (promptInstalar ? '<div style="margin-top:12px"><button class="btn full" id="btn-instalar">Instalar agora</button></div>' : '') +
+  '</div>' +
+  '<div class="card ouro"><h3 style="margin-top:0">Seus dados ficam só no seu celular</h3><p style="margin:0;font-size:.9rem;color:var(--suave)">Tudo o que você anota é salvo neste aparelho, não vai para a internet. Para guardar uma cópia, use <b>Exportar</b> na aba Diário. Se limpar os dados do navegador, as anotações são apagadas.</p></div>' +
+  '<div class="card alerta"><strong>Aviso médico:</strong> conteúdo educativo. Não substitui consulta, diagnóstico ou prescrição. Nunca inicie, altere a dose ou interrompa um medicamento sem orientação de quem acompanha o seu tratamento.</div>' +
+  '<div class="rodape">Dra. Patrícia Miranda · CRM-BA 13640 · Longevidade e Saúde da Mulher<br><a href="https://www.instagram.com/patriciamirandamed/" target="_blank" rel="noopener">@patriciamirandamed</a> · <a href="mailto:contatodrapatriciamiranda@gmail.com">contatodrapatriciamiranda@gmail.com</a></div>';
+}
+
+function proximaInfo(){
+  var local = LOCAIS[S.rodizio % 4];
+  var quando = S.ultima ? fmtData(somaDias(S.ultima, 7)) : 'defina na 1ª aplicação';
+  return {local: local, quando: quando, titulo: S.ultima ? ('próxima ' + fmtData(somaDias(S.ultima, 7))) : 'comece o rodízio'};
+}
+
+function checklistHTML(id, lista){
+  return lista.map(function(t, i){
+    var k = id + i, on = S.checks[k] ? ' checked' : '';
+    return '<label class="chk"><input type="checkbox" data-chk="' + k + '"' + on + '><span>' + esc(t) + '</span></label>';
+  }).join('');
+}
+function telaAplicacao(){
+  var p = proximaInfo();
+  var rod = LOCAIS.map(function(l, i){
+    var partes = l.split(' ');
+    return '<div class="' + (i === S.rodizio % 4 ? 'on' : '') + '"><b>Sem. ' + (i + 1) + '</b>' + esc(l) + '</div>';
+  }).join('');
+  return '' +
+  '<p class="eyebrow">Para usar a cada aplicação</p><h2>Aplicação segura</h2><p class="sub">Marque cada passo. Depois de aplicar, registre para o app indicar o próximo local.</p>' +
+  '<div class="card dark"><div class="prox"><div class="n">' + ((S.rodizio % 4) + 1) + '</div><div><small>Local da próxima aplicação</small><b>' + esc(p.local) + '</b><p>' + (S.ultima ? 'Última: ' + fmtData(S.ultima) + ' · próxima: ' + p.quando : 'Ainda sem aplicações registradas') + '</p></div></div>' +
+  '<div class="rodizio">' + rod + '</div>' +
+  '<div class="row" style="margin-top:14px"><button class="btn full" id="btn-aplicou">Registrei minha aplicação hoje</button></div></div>' +
+  '<div class="card"><h3>Antes de aplicar</h3>' + checklistHTML('a', ANTES) + '</div>' +
+  '<div class="card"><h3>Durante a aplicação</h3>' + checklistHTML('d', DURANTE) + '</div>' +
+  '<div class="row"><button class="btn sec" id="btn-limpar">Limpar marcações</button></div>' +
+  '<div class="card ouro" style="margin-top:14px"><h3 style="margin-top:0">Lembre</h3><p style="margin:0;font-size:.9rem;color:var(--suave)">Alterne o local a cada semana para não criar nódulos nem diminuir a absorção. Guarde canetas fechadas na geladeira (2 a 8 °C) e nunca congele.</p></div>';
+}
+
+function pesosValidos(){ return S.diario.filter(function(r){ return r.peso !== '' && !isNaN(parseFloat(r.peso)); }); }
+function resumoHTML(){
+  var v = pesosValidos(), ini = v.length ? parseFloat(v[0].peso) : null, atu = v.length ? parseFloat(v[v.length - 1].peso) : null;
+  var dif = (ini != null && atu != null) ? (atu - ini) : null;
+  function n(x){ return x.toFixed(1).replace(".", ","); }
+  return "<div class=\"resumo\"><div><b>" + (ini != null ? n(ini) : "—") + "</b><span>Peso inicial</span></div><div><b>" + (atu != null ? n(atu) : "—") + "</b><span>Peso atual</span></div><div class=\"" + (dif != null && dif < 0 ? "neg" : "") + "\"><b>" + (dif != null ? (dif > 0 ? "+" : "") + n(dif) : "—") + "</b><span>Variação kg</span></div></div>" + (v.length > 1 ? "<div class=\"card\">" + grafico(v) + "</div>" : "");
+}
+function telaDiario(){
+  var cards = S.diario.map(function(r, i){
+    return '<div class="sem"><div class="sem-top"><b>Semana ' + (i + 1) + '</b><button data-del="' + i + '">Excluir</button></div>' +
+    '<div class="campos">' +
+      '<label>Data<input type="date" data-f="data" data-i="' + i + '" value="' + esc(r.data) + '"></label>' +
+      '<label>Dose<input type="text" data-f="dose" data-i="' + i + '" value="' + esc(r.dose) + '" placeholder="ex.: 0,5 mg"></label>' +
+      '<label>Local<select data-f="local" data-i="' + i + '"><option value="">—</option>' + LOCAIS.map(function(l){ return '<option' + (r.local === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Peso (kg)<input type="number" step="0.1" inputmode="decimal" data-f="peso" data-i="' + i + '" value="' + esc(r.peso) + '" placeholder="0,0"></label>' +
+      '<label class="l">Sintomas e observações<textarea data-f="sint" data-i="' + i + '" placeholder="Náusea, apetite, intestino, cabelo...">' + esc(r.sint) + '</textarea></label>' +
+    '</div></div>';
+  }).join('');
+  return '' +
+  '<p class="eyebrow">Monitoramento semanal</p><h2>Diário de doses, peso e sintomas</h2><p class="sub">Preencha uma vez por semana, no mesmo dia. Leve nas consultas de retorno.</p>' +
+  '<div id="resumo-area">' + resumoHTML() + '</div>' +
+  (cards || '<div class="card vazio">Nenhuma semana registrada ainda. Toque em “Nova semana” para começar.</div>') +
+  '<div class="row"><button class="btn full" id="btn-nova">+ Nova semana</button></div>' +
+  '<div class="row" style="margin-top:10px"><button class="btn sec" id="btn-csv">Exportar (planilha)</button><button class="btn sec" id="btn-pdf">Imprimir / PDF</button></div>';
+}
+
+function grafico(v){
+  var W = 320, H = 130, pad = 22, ps = v.map(function(r){ return parseFloat(r.peso); });
+  var mn = Math.min.apply(null, ps), mx = Math.max.apply(null, ps); if (mx === mn) { mx += 1; mn -= 1; }
+  var pts = ps.map(function(p, i){ return [pad + i * (W - 2 * pad) / (ps.length - 1), pad + (mx - p) * (H - 2 * pad) / (mx - mn)]; });
+  var linha = pts.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+  var area = linha + ' L' + pts[pts.length - 1][0].toFixed(1) + ' ' + (H - pad) + ' L' + pts[0][0].toFixed(1) + ' ' + (H - pad) + ' Z';
+  return '<svg class="grafico" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico do peso por semana"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F7A5E" stop-opacity=".25"/><stop offset="1" stop-color="#1F7A5E" stop-opacity="0"/></linearGradient></defs>' +
+    '<path d="' + area + '" fill="url(#ga)"/><path d="' + linha + '" fill="none" stroke="#1F7A5E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    pts.map(function(p, i){ return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="#C8A253" stroke="#fff" stroke-width="1.5"/><text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 8).toFixed(1) + '" text-anchor="middle" font-size="9" fill="#53636B" font-family="Inter,sans-serif">' + ps[i].toFixed(1).replace('.', ',') + '</text>'; }).join('') +
+    '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="#0F2E35" stroke-opacity=".25"/></svg>';
+}
+
+function telaAlimentos(){
+  function lista(a){ return '<ul class="lista">' + a.map(function(x){ return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>'; }
+  return '<p class="eyebrow">Alimentação inteligente</p><h2>Alimentos amigos e inimigos</h2><p class="sub">Priorize proteína e porções pequenas. Evite o que pesa no estômago nas primeiras semanas.</p>' +
+  '<div class="card verde"><h3>Amigos (priorize)</h3>' + lista(AMIGOS) + '</div>' +
+  '<div class="card verm"><h3>Inimigos (evite nas primeiras semanas)</h3>' + lista(INIMIGOS) + '</div>' +
+  '<div class="card ouro"><h3 style="margin-top:0">Lembrete da Dra. Patrícia</h3><p style="margin:0;font-size:.9rem;color:var(--suave)">Seu corpo está reaprendendo a se relacionar com a comida. Escute os sinais de saciedade e nunca force o prato até o fim se o conforto já chegou.</p></div>';
+}
+
+var ROTULO = {nat:['nat','Hábito / alimento'], supl:['supl','Suplemento'], rx:['rx','Prescrição']};
+function telaSuplementos(){
+  var e = EFEITOS.filter(function(x){ return x.id === S.efeito; })[0] || EFEITOS[0];
+  var chips = EFEITOS.map(function(x){ return '<button class="chip ' + (x.id === e.id ? 'on' : '') + '" data-ef="' + x.id + '">' + esc(x.nome) + '</button>'; }).join('');
+  var grupos = ['nat','supl','rx'].map(function(t){
+    var its = e.itens.filter(function(i){ return i.t === t; }); if (!its.length) return '';
+    return '<div class="bloco-t">' + esc(t === 'nat' ? 'Hábitos e alimentos' : t === 'supl' ? 'Suplementos' : 'Medicamentos') + ' <span class="selo ' + ROTULO[t][0] + '">' + ROTULO[t][1] + '</span></div>' +
+      its.map(function(i){
+        return '<details class="item"><summary><div><b>' + esc(i.n) + '</b><small>' + esc(i.s || i.p) + '</small></div></summary><div class="det"><dl>' +
+          '<dt>Para quê</dt><dd>' + esc(i.p) + '</dd><dt>Referência de uso</dt><dd>' + esc(i.d) + '</dd>' +
+          (i.a ? '<dt>Atenção</dt><dd class="at">' + esc(i.a) + '</dd>' : '') + '</dl></div></details>';
+      }).join('');
+  }).join('');
+  var final = e.alerta ? '<div class="faixa"><b>Sinal de alerta:</b> ' + esc(e.alerta) + '</div>' : '<div class="faixa ok"><b>Boa notícia:</b> ' + esc(e.ok) + '</div>';
+  var inter = INTERACOES.map(function(x){ return '<details class="item"><summary><div><b>' + esc(x[0]) + '</b></div></summary><div class="det"><p style="margin:10px 0 0">' + esc(x[1]) + '</p></div></details>'; }).join('');
+  var urg = '<ul class="lista">' + URGENCIAS.map(function(u){ return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>';
+  var meus = S.meus.map(function(m, i){
+    return '<div class="meu"><div class="campos">' +
+      '<label class="l">Produto<input type="text" data-m="produto" data-i="' + i + '" value="' + esc(m.produto) + '" placeholder="Nome do suplemento ou remédio"></label>' +
+      '<label>Dose<input type="text" data-m="dose" data-i="' + i + '" value="' + esc(m.dose) + '"></label>' +
+      '<label>Horário<input type="text" data-m="horario" data-i="' + i + '" value="' + esc(m.horario) + '" placeholder="ex.: 8h"></label>' +
+      '<label>Início<input type="date" data-m="inicio" data-i="' + i + '" value="' + esc(m.inicio) + '"></label>' +
+      '<label>Motivo<input type="text" data-m="motivo" data-i="' + i + '" value="' + esc(m.motivo) + '"></label>' +
+    '</div><div style="text-align:right;margin-top:6px"><button class="btn sec sm" data-mdel="' + i + '">Remover</button></div></div>';
+  }).join('');
+  return '<p class="eyebrow">Guia de consulta</p><h2>Suplementos e medicações</h2><p class="sub">O que costuma ser usado em cada efeito colateral. As doses são referências: quem define é o seu médico ou nutricionista.</p>' +
+  '<div class="chips">' + chips + '</div>' +
+  '<div class="card ouro"><h3 style="margin-top:0">' + esc(e.titulo) + '</h3><p style="margin:0;font-size:.9rem;color:var(--suave)">' + esc(e.porque) + '</p></div>' +
+  grupos + final +
+  '<h3>Interações e cuidados</h3>' + inter +
+  '<h3>Quando procurar atendimento sem esperar</h3><div class="card">' + urg + '</div>' +
+  '<h3>Meu quadro de suplementos e medicações</h3><p class="sub" style="margin-top:-4px">Anote tudo o que usa e leve na consulta.</p>' +
+  (meus || '<div class="card vazio">Nada anotado ainda.</div>') +
+  '<div class="row"><button class="btn" id="btn-addm">+ Adicionar produto</button></div>' +
+  '<div class="card alerta" style="margin-top:14px"><strong>Aviso:</strong> nenhuma caneta, suplemento ou medicação de apoio deve ser iniciada, trocada ou interrompida sem a orientação de quem acompanha o seu tratamento.</div>';
+}
+
+function desenhar(){
+  var f = {inicio:telaInicio, aplicacao:telaAplicacao, diario:telaDiario, alimentos:telaAlimentos, suplementos:telaSuplementos}[S.aba] || telaInicio;
+  document.getElementById('tela').innerHTML = f();
+}
+
+/* ============================== AÇÕES ============================== */
+var tela = document.getElementById('tela');
+
+tela.addEventListener('click', function(e){
+  var t = e.target;
+  var b = t.closest('[data-ir]'); if (b) { ir(b.getAttribute('data-ir')); return; }
+  b = t.closest('[data-ef]'); if (b) { S.efeito = b.getAttribute('data-ef'); salvar(); desenhar(); return; }
+  b = t.closest('[data-del]'); if (b) { if (confirm('Excluir esta semana do diário?')) { S.diario.splice(+b.getAttribute('data-del'), 1); salvar(); desenhar(); } return; }
+  b = t.closest('[data-mdel]'); if (b) { S.meus.splice(+b.getAttribute('data-mdel'), 1); salvar(); desenhar(); return; }
+  var id = t.id || (t.closest('button') && t.closest('button').id);
+  if (id === 'btn-instalar' && promptInstalar) { promptInstalar.prompt(); promptInstalar = null; }
+  if (id === 'btn-aplicou') {
+    S.diario.push({data: hojeISO(), dose: '', local: LOCAIS[S.rodizio % 4], peso: '', sint: ''});
+    S.ultima = hojeISO(); S.rodizio = (S.rodizio + 1) % 4;
+    S.checks = {}; salvar(); desenhar(); aviso('Aplicação registrada. Veja no Diário.');
+  }
+  if (id === 'btn-limpar') { S.checks = {}; salvar(); desenhar(); }
+  if (id === 'btn-nova') { S.diario.push({data: hojeISO(), dose: '', local: '', peso: '', sint: ''}); salvar(); desenhar(); window.scrollTo(0, document.body.scrollHeight); }
+  if (id === 'btn-csv') exportar();
+  if (id === 'btn-pdf') window.print();
+  if (id === 'btn-addm') { S.meus.push({produto:'', dose:'', horario:'', inicio:'', motivo:''}); salvar(); desenhar(); }
+});
+
+tela.addEventListener('change', function(e){
+  var t = e.target;
+  if (t.hasAttribute('data-chk')) { S.checks[t.getAttribute('data-chk')] = t.checked; salvar(); }
+});
+tela.addEventListener('input', function(e){
+  var t = e.target, i = t.getAttribute('data-i');
+  if (t.hasAttribute('data-f') && S.diario[+i]) { S.diario[+i][t.getAttribute('data-f')] = t.value; salvar(); if (t.getAttribute('data-f') === 'peso') atualizarResumo(); }
+  if (t.hasAttribute('data-m') && S.meus[+i]) { S.meus[+i][t.getAttribute('data-m')] = t.value; salvar(); }
+});
+/* ao terminar de digitar o peso, atualiza gráfico e resumo sem perder o foco */
+function atualizarResumo(){ var a = document.getElementById('resumo-area'); if (a) a.innerHTML = resumoHTML(); }
+
+function exportar(){
+  var cab = ['Semana','Data','Dose','Local','Peso (kg)','Sintomas'];
+  var linhas = S.diario.map(function(r, i){ return [i + 1, fmtData(r.data), r.dose, r.local, String(r.peso).replace('.', ','), r.sint]; });
+  var csv = [cab].concat(linhas).map(function(l){ return l.map(function(c){ return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+  var blob = new Blob(['﻿' + csv], {type: 'text/csv;charset=utf-8'});
+  var arq = new File([blob], 'diario-canetas.csv', {type: 'text/csv'});
+  if (navigator.canShare && navigator.canShare({files: [arq]})) {
+    navigator.share({files: [arq], title: 'Meu diário de canetas'}).catch(function(){});
+  } else {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'diario-canetas.csv'; document.body.appendChild(a); a.click(); a.remove();
+    aviso('Planilha baixada.');
+  }
+}
+
+/* ============================== INÍCIO ============================== */
+if (location.hash) { var h = location.hash.slice(1); if (ABAS.some(function(a){ return a[0] === h; })) S.aba = h; }
+montarAbas(); desenhar();
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>
