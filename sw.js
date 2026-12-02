@@ -1,5 +1,5 @@
 /* Service worker: deixa o app funcionar sem internet depois da primeira visita. */
-const VERSAO = 'kit-canetas-v3';
+const VERSAO = 'kit-canetas-v4';
 const ARQUIVOS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',

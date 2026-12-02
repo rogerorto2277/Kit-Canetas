@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kit Canetas · Dra. Patrícia Miranda</title>
+<title>App Canetas · Dra. Patrícia Miranda</title>
 <meta name="description" content="Checklist de aplicação, diário de doses e guia de suplementos para quem usa canetas emagrecedoras. Por Dra. Patrícia Miranda.">
 <meta name="theme-color" content="#0F2E35">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Kit Canetas">
+<meta name="apple-mobile-web-app-title" content="App Canetas">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("fonts/inter-400.woff2") format("woff2");}
@@ -233,7 +233,7 @@ h3{font-size:1.1rem;margin:1.3rem 0 .5rem}
 
 <header class="topo">
   <img src="img/logo-pm.jpg" alt="Dra. Patrícia Miranda">
-  <div><b>Kit Canetas</b><span>Dra. Patrícia Miranda</span></div>
+  <div><b>App Canetas</b><span>Dra. Patrícia Miranda</span></div>
 </header>
 
 <main id="tela"></main>
@@ -451,16 +451,16 @@ function telaGate(g){
   var planilha = '<button class="btn sec full" id="btn-csv" style="margin-top:10px">Baixar meu diário (planilha)</button>';
   if (g.modo === 'bloqueado') {
     var titulo = g.motivo === 'expirada' ? 'Seu acesso de 12 meses terminou' : g.motivo === 'revogada' ? 'Acesso encerrado' : g.motivo === 'limite_aparelhos' ? 'Limite de aparelhos' : 'Não foi possível confirmar o acesso';
-    return '<div class="card gate"><p class="eyebrow">Kit Canetas</p><h2>' + titulo + '</h2><p class="sub">' + esc(LIC_MSG[g.motivo] || LIC_MSG.erro_servidor) + '</p>' +
+    return '<div class="card gate"><p class="eyebrow">App Canetas</p><h2>' + titulo + '</h2><p class="sub">' + esc(LIC_MSG[g.motivo] || LIC_MSG.erro_servidor) + '</p>' +
       '<p style="font-size:.88rem;color:var(--suave)">Os seus registros continuam guardados neste aparelho. Baixe uma cópia antes de sair.</p>' +
       '<a class="btn full" style="text-decoration:none" href="' + LIC_RENOVAR + '" target="_blank" rel="noopener">Renovar acesso</a>' +
       '<button class="btn sec full" id="btn-lic-recheck" style="margin-top:10px">Já renovei: conferir de novo</button>' + planilha + ajuda + '</div>';
   }
   if (g.modo === 'conferir') {
-    return '<div class="card gate"><p class="eyebrow">Kit Canetas</p><h2>Vamos conferir o seu acesso</h2><p class="sub">A data do aparelho parece ter sido alterada. Conecte-se à internet para confirmar o seu acesso.</p>' +
+    return '<div class="card gate"><p class="eyebrow">App Canetas</p><h2>Vamos conferir o seu acesso</h2><p class="sub">A data do aparelho parece ter sido alterada. Conecte-se à internet para confirmar o seu acesso.</p>' +
       '<button class="btn full" id="btn-lic-recheck">Conferir agora</button>' + planilha + ajuda + '</div>';
   }
-  return '<div class="card gate"><p class="eyebrow">Kit Canetas</p><h2>Ative o seu Kit</h2>' +
+  return '<div class="card gate"><p class="eyebrow">App Canetas</p><h2>Ative o seu App Canetas</h2>' +
     '<p class="sub">Digite o e-mail usado na compra e o código da compra. Isso é feito uma vez só em cada aparelho.</p>' +
     '<label for="lic-email">E-mail da compra</label><input type="text" id="lic-email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="seu@email.com">' +
     '<label for="lic-cod">Código da compra</label><input type="text" id="lic-cod" autocomplete="off" autocapitalize="characters" placeholder="HP12345678">' +
@@ -472,7 +472,7 @@ function telaGate(g){
 }
 function licBanner(){
   var g = gateState();
-  if (g.modo === 'ok' && g.dias <= 30) return '<div class="card ouro"><h3 style="margin-top:0">Seu acesso termina em ' + g.dias + (g.dias === 1 ? ' dia' : ' dias') + '</h3><p style="margin:0 0 10px;font-size:.9rem;color:var(--suave)">Até ' + fmtDataLic(LIC.expira) + '. Renove para continuar usando o kit e o seu histórico.</p><a class="btn full" style="text-decoration:none" href="' + LIC_RENOVAR + '" target="_blank" rel="noopener">Renovar acesso</a></div>';
+  if (g.modo === 'ok' && g.dias <= 30) return '<div class="card ouro"><h3 style="margin-top:0">Seu acesso termina em ' + g.dias + (g.dias === 1 ? ' dia' : ' dias') + '</h3><p style="margin:0 0 10px;font-size:.9rem;color:var(--suave)">Até ' + fmtDataLic(LIC.expira) + '. Renove para continuar usando o app e o seu histórico.</p><a class="btn full" style="text-decoration:none" href="' + LIC_RENOVAR + '" target="_blank" rel="noopener">Renovar acesso</a></div>';
   return '';
 }
 function licCard(){
@@ -520,10 +520,10 @@ function gerarICS(){
   var hora = (S.lemb.hora || '08:00').replace(':', '');
   var dt = s.iso.replace(/-/g, '') + 'T' + hora + '00';
   var agora = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-  var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kit Canetas//Dra Patricia Miranda//PT-BR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+  var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//App Canetas//Dra Patricia Miranda//PT-BR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT', 'UID:kit-canetas-dose-' + aparelhoId().slice(0, 12) + '@kit.patriciamiranda.com.br', 'DTSTAMP:' + agora,
     'DTSTART:' + dt, 'DURATION:PT15M', 'RRULE:FREQ=' + (intervaloDose() === 1 ? 'DAILY' : 'WEEKLY'),
-    'SUMMARY:Aplicar a caneta', 'DESCRIPTION:Hora da sua aplicação. Siga a orientação do seu médico e registre no Kit Canetas depois de aplicar.',
+    'SUMMARY:Aplicar a caneta', 'DESCRIPTION:Hora da sua aplicação. Siga a orientação do seu médico e registre no App Canetas depois de aplicar.',
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Hora da aplicação da caneta', 'TRIGGER:PT0M', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'];
   return L.join('\r\n') + '\r\n';
@@ -671,7 +671,7 @@ window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); 
 function telaInicio(){
   var prox = proximaInfo();
   return '' + licBanner() + cardDose(false) +
-  '<div class="card dark"><div class="boas"><img src="img/retrato-dra.jpg" alt="Dra. Patrícia Miranda"><div><b>Olá! Este é o seu kit de acompanhamento</b><p>Criado pela Dra. Patrícia Miranda para você usar a caneta com segurança.</p></div></div></div>' +
+  '<div class="card dark"><div class="boas"><img src="img/retrato-dra.jpg" alt="Dra. Patrícia Miranda"><div><b>Olá! Este é o seu app de acompanhamento</b><p>Criado pela Dra. Patrícia Miranda para você usar a caneta com segurança.</p></div></div></div>' +
   '<div class="atalhos">' +
     '<button class="atalho" data-ir="aplicacao"><b>Aplicação</b><span>Checklist e rodízio · ' + esc(prox.titulo) + '</span></button>' +
     '<button class="atalho" data-ir="hoje"><b>Proteína e água</b><span>Registre o seu dia</span></button>' +
