@@ -62,6 +62,7 @@ h3{font-size:1.1rem;margin:1.3rem 0 .5rem}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.92rem;cursor:pointer;
   background:linear-gradient(180deg,#E9D08F,#C8A253);color:var(--pet);box-shadow:0 6px 16px rgba(159,125,50,.28);min-height:46px}
+.btn.wa{background:linear-gradient(180deg,#2fb86c,#1f9d57);color:#fff;box-shadow:0 6px 16px rgba(31,157,87,.28)}
 .btn.sec{background:#fff;border:1px solid var(--borda);color:var(--pet);box-shadow:none}
 .btn.pet{background:linear-gradient(135deg,var(--pet),var(--pet2));color:var(--ouro-c);border:1px solid rgba(200,162,83,.6)}
 .btn.sm{padding:8px 14px;min-height:38px;font-size:.82rem}
@@ -372,6 +373,8 @@ try { var salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (salvo) 
 if (!S.lemb || typeof S.lemb !== 'object') S.lemb = {hora:'08:00', intervalo:7};
 if (!S.dias || typeof S.dias !== 'object') S.dias = {};
 if (!S.meta || typeof S.meta !== 'object') S.meta = {p:'', a:''};
+if (typeof S.nome !== 'string') S.nome = '';
+if (typeof S.zap !== 'string') S.zap = '';
 function salvar(){ try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
 
 function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -749,7 +752,14 @@ function telaDiario(){
   '<div id="resumo-area">' + resumoHTML() + '</div>' +
   (cards || '<div class="card vazio">Nenhuma semana registrada ainda. Toque em “Nova semana” para começar.</div>') +
   '<div class="row"><button class="btn full" id="btn-nova">+ Nova semana</button></div>' +
-  '<div class="row" style="margin-top:10px"><button class="btn sec" id="btn-csv">Exportar (planilha)</button><button class="btn sec" id="btn-pdf">Imprimir / PDF</button></div>';
+  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Enviar para a sua médica</h3><p style="margin:0 0 .7rem;font-size:.88rem;color:var(--suave)">Envia o resumo em texto (doses, peso, sintomas e o que você usa) pelo WhatsApp. Você escolhe a conversa antes de enviar.</p>' +
+    '<div class="campos"><label class="l">Seu nome (opcional)<input type="text" id="f-nome" maxlength="60" value="' + esc(S.nome) + '" placeholder="Aparece no resumo e no PDF"></label>' +
+    '<label class="l">WhatsApp da médica (opcional)<input type="text" id="f-zap" inputmode="tel" maxlength="20" value="' + esc(S.zap) + '" placeholder="Ex.: (71) 99999-9999"></label></div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn wa full" id="btn-zap">Enviar resumo por WhatsApp</button></div>' +
+    '<p style="margin:.7rem 0 0;font-size:.78rem;color:var(--suave)">O WhatsApp é um serviço de terceiros: o texto sai do app e vai para a conversa que você escolher. Envie só para quem você quer que veja esses dados.</p></div>' +
+  '<div class="row" style="margin-top:10px"><button class="btn full" id="btn-gpdf">Gerar PDF</button><button class="btn sec full" id="btn-pdf">Imprimir</button></div>' +
+  '<div class="row" style="margin-top:10px"><button class="btn sec full" id="btn-csv">Exportar (planilha)</button></div>' +
+  '<p style="margin:.7rem 0 0;font-size:.78rem;color:var(--suave);text-align:center">Gerar PDF cria o arquivo para você guardar ou enviar. Imprimir abre a impressão do aparelho.</p>';
 }
 
 function grafico(v){
@@ -863,6 +873,8 @@ tela.addEventListener('click', function(e){
   if (id === 'btn-nova') { var ant2 = S.diario[S.diario.length - 1] || {}; S.diario.push({data: hojeISO(), caneta: ant2.caneta || '', dose: ant2.dose || '', local: '', peso: '', sint: ''}); salvar(); desenhar(); window.scrollTo(0, document.body.scrollHeight); }
   if (id === 'btn-csv') exportar();
   if (id === 'btn-pdf') window.print();
+  if (id === 'btn-gpdf') pdfBaixar();
+  if (id === 'btn-zap') zapEnviar();
   if (id === 'btn-addm') { S.meus.push({produto:'', dose:'', horario:'', inicio:'', motivo:''}); salvar(); desenhar(); }
 });
 
@@ -880,10 +892,212 @@ tela.addEventListener('input', function(e){
   var t = e.target, i = t.getAttribute('data-i');
   if (t.hasAttribute('data-f') && S.diario[+i]) { S.diario[+i][t.getAttribute('data-f')] = t.value; salvar(); if (t.getAttribute('data-f') === 'peso' || t.getAttribute('data-f') === 'dose') atualizarResumo(); }
   if (t.hasAttribute('data-m') && S.meus[+i]) { S.meus[+i][t.getAttribute('data-m')] = t.value; salvar(); }
+  if (t.id === 'f-nome') { S.nome = t.value.slice(0, 60); salvar(); }
+  if (t.id === 'f-zap') { S.zap = t.value.slice(0, 20); salvar(); }
 });
 /* ao terminar de digitar o peso, atualiza gráfico e resumo sem perder o foco */
 function atualizarResumo(){ var a = document.getElementById('resumo-area'); if (a) a.innerHTML = resumoHTML(); }
 
+/* ============================== RESUMO, WHATSAPP E PDF ============================== */
+function pesoNum(r){ var p = parseFloat(String(r.peso).replace(',', '.')); return isNaN(p) ? null : p; }
+function nomeRel(){ return S.nome ? S.nome.trim() : ''; }
+function resumoDados(){
+  var v = S.diario.filter(function(r){ return pesoNum(r) !== null; });
+  var ini = v.length ? pesoNum(v[0]) : null, atu = v.length ? pesoNum(v[v.length - 1]) : null;
+  var ult = S.diario.length ? S.diario[S.diario.length - 1] : null;
+  return {semanas: S.diario.length, ini: ini, atu: atu, dif: (ini !== null && atu !== null) ? atu - ini : null, caneta: ult ? ult.caneta : '', dose: ult ? ult.dose : '', pesos: v};
+}
+function meusLinhas(){
+  return S.meus.filter(function(m){ return m.produto && m.produto.trim(); }).map(function(m){
+    return '• ' + m.produto.trim() + (m.dose ? ' (' + m.dose + ')' : '') + (m.horario ? ', ' + m.horario : '') + (m.inicio ? ', desde ' + m.inicio : '') + (m.motivo ? ', para ' + m.motivo : '');
+  });
+}
+function mesLinhas(){
+  var now = new Date(), y = now.getFullYear(), m = now.getMonth(), c = mesStats(y, m), L = [];
+  if (c.apl) L.push('Aplicações registradas em ' + MESES[m] + ': ' + c.apl);
+  if (c.nP) L.push('Proteína: média de ' + numBR(c.pMed) + ' g em ' + c.nP + ' dia(s) registrado(s)' + (metaNum('p') ? ', meta atingida em ' + c.pOk : ''));
+  if (c.nA) L.push('Água: média de ' + numBR(c.aMed) + ' mL em ' + c.nA + ' dia(s) registrado(s)' + (metaNum('a') ? ', meta atingida em ' + c.aOk : ''));
+  return L;
+}
+function resumoTexto(){
+  var d = resumoDados(), st = statusDose(), t = 'App Canetas, resumo de ' + fmtData(hojeISO()) + '\n' + (nomeRel() ? 'Nome: ' + nomeRel() + '\n' : '') + '\n';
+  t += 'Semanas registradas: ' + d.semanas + '\n';
+  if (d.caneta || d.dose) t += 'Caneta e dose atual: ' + [d.caneta, d.dose].filter(function(x){ return x; }).join(', ') + '\n';
+  if (d.ini !== null) t += 'Peso: inicial ' + numBR(d.ini, 1) + ' kg' + (d.atu !== null && d.pesos.length > 1 ? ', atual ' + numBR(d.atu, 1) + ' kg (variação ' + sinal(d.dif) + ' kg)' : '') + '\n';
+  if (S.ultima) t += 'Última aplicação: ' + fmtData(S.ultima) + (st ? ' · próxima: ' + st.quando + ' (' + st.texto + ')' : '') + '\n';
+  var mm = marcasMudanca();
+  if (mm.length) t += '\nMudanças de dose e de caneta:\n' + mm.map(function(x){ return '• ' + fmtData(x.data) + ': ' + x.texto; }).join('\n') + '\n';
+  var ult = S.diario.slice(-6);
+  if (ult.length) t += '\nÚltimas semanas:\n' + ult.map(function(r){ return '• ' + fmtData(r.data) + (r.dose ? ' · ' + r.dose : '') + (r.local ? ' · ' + r.local : '') + (pesoNum(r) !== null ? ' · ' + numBR(pesoNum(r), 1) + ' kg' : '') + (r.sint ? ' · ' + r.sint : ''); }).join('\n') + '\n';
+  var ml = mesLinhas(); if (ml.length) t += '\n' + ml.map(function(x){ return '• ' + x; }).join('\n') + '\n';
+  var ul = meusLinhas(); if (ul.length) t += '\nO que eu uso (suplementos e medicações):\n' + ul.join('\n') + '\n';
+  return t;
+}
+function zapEnviar(){
+  var texto = 'Olá! Segue o meu acompanhamento do App Canetas.\n\n' + resumoTexto() + '\n(Registro feito por mim no aplicativo, para conversarmos na consulta.)';
+  var num = String(S.zap || '').replace(/\D/g, '');
+  if (num.length === 10 || num.length === 11) num = '55' + num;
+  if (num.length < 12 || num.length > 13) num = '';
+  var url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(texto.slice(0, 3500));
+  var w = window.open(url, '_blank', 'noopener');
+  if (!w) location.href = url;
+}
+
+/* ---- PDF gerado no aparelho (sem biblioteca, funciona sem internet) ---- */
+var PDF_PW = 595, PDF_PH = 842, PDF_ML = 42, PDF_CW = 511, PDF_MT = 50, PDF_MB = 54;
+var PDF_HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,
+  667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,
+  556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+var PDF_WA = {'•':0x95,'–':0x96,'—':0x97,'“':0x93,'”':0x94,'‘':0x91,'’':0x92,'…':0x85,'€':0x80};
+var PDF_NAVY = [0.059,0.18,0.208], PDF_GOLD = [0.54,0.42,0.14], PDF_INK = [0.12,0.15,0.2], PDF_GRAY = [0.42,0.45,0.52], PDF_SOFT = [0.97,0.95,0.9], PDF_GREEN = [0.12,0.48,0.37];
+function pdfClean(s){ return String(s == null ? '' : s).replace(/→/g, ' para ').replace(/≥/g, 'a partir de ').replace(/−/g, '-').replace(/[\u200b\ufe0f]/g, ''); }
+function pdfW(s, size, bold){
+  var w = 0, i, ch, c, b;
+  for (i = 0; i < s.length; i++) {
+    ch = s.charAt(i); c = ch.charCodeAt(0);
+    if (ch === '•' || ch === '·') w += 350; else if (ch === '–' || ch === '—') w += 556; else if (ch === '“' || ch === '”') w += 333; else if (ch === '‘' || ch === '’') w += 222; else if (ch === '…') w += 1000;
+    else { if (c < 32 || c > 126) { b = ch.normalize ? ch.normalize('NFD').charAt(0) : 'a'; c = b.charCodeAt(0); if (c < 32 || c > 126) c = 97; } w += PDF_HW[c - 32]; }
+  }
+  return w * size / 1000 * (bold ? 1.06 : 1);
+}
+function pdfStr(s){
+  var o = '(', i, ch, c;
+  for (i = 0; i < s.length; i++) { ch = s.charAt(i); c = ch.charCodeAt(0); if (PDF_WA[ch]) c = PDF_WA[ch]; else if (c > 255) c = 63; if (c === 40 || c === 41 || c === 92) o += '\\' + String.fromCharCode(c); else o += String.fromCharCode(c); }
+  return o + ')';
+}
+function pdfNum(n){ return (Math.round(n * 100) / 100).toString(); }
+function pdfCol(c){ return pdfNum(c[0]) + ' ' + pdfNum(c[1]) + ' ' + pdfNum(c[2]); }
+function PdfDoc(){ this.pages = []; this.newPage(); }
+PdfDoc.prototype.newPage = function(){ this.cur = []; this.pages.push(this.cur); this.y = PDF_MT; };
+PdfDoc.prototype.need = function(h){ if (this.y + h > PDF_PH - PDF_MB) this.newPage(); };
+PdfDoc.prototype.py = function(y){ return PDF_PH - y; };
+PdfDoc.prototype.rect = function(x, y, w, h, fill, stroke){
+  var o = ''; if (fill) o += pdfCol(fill) + ' rg '; if (stroke) o += pdfCol(stroke) + ' RG 0.6 w ';
+  o += pdfNum(x) + ' ' + pdfNum(this.py(y + h)) + ' ' + pdfNum(w) + ' ' + pdfNum(h) + ' re ' + (fill && stroke ? 'B' : fill ? 'f' : 'S'); this.cur.push(o);
+};
+PdfDoc.prototype.line = function(x1, y1, x2, y2, col, wd){ this.cur.push(pdfCol(col) + ' RG ' + pdfNum(wd || 0.6) + ' w ' + pdfNum(x1) + ' ' + pdfNum(this.py(y1)) + ' m ' + pdfNum(x2) + ' ' + pdfNum(this.py(y2)) + ' l S'); };
+PdfDoc.prototype.put = function(s, x, y, size, bold, col){ this.cur.push('BT /' + (bold ? 'F2' : 'F1') + ' ' + pdfNum(size) + ' Tf ' + pdfCol(col || PDF_INK) + ' rg ' + pdfNum(x) + ' ' + pdfNum(this.py(y)) + ' Td ' + pdfStr(pdfClean(s)) + ' Tj ET'); };
+PdfDoc.prototype.wrap = function(s, size, bold, w){
+  var lines = [], paras = pdfClean(s).split('\n');
+  paras.forEach(function(p){
+    var words = p.split(/\s+/).filter(function(x){ return x.length; }), cur = '';
+    if (!words.length) { lines.push(''); return; }
+    words.forEach(function(wd){ var t = cur ? cur + ' ' + wd : wd; if (pdfW(t, size, bold) <= w || !cur) cur = t; else { lines.push(cur); cur = wd; } });
+    if (cur) lines.push(cur);
+  });
+  return lines;
+};
+PdfDoc.prototype.text = function(s, o){
+  o = o || {}; var size = o.size || 9.5, lead = o.lead || size * 1.4, x = o.x == null ? PDF_ML : o.x, w = o.w || PDF_CW, self = this;
+  this.wrap(s, size, o.bold, w).forEach(function(ln){ self.need(lead); if (ln) self.put(ln, x, self.y + size, size, o.bold, o.col); self.y += lead; });
+  this.y += (o.gap == null ? 4 : o.gap);
+};
+PdfDoc.prototype.h = function(s){
+  this.need(90); this.y += 10; this.put(pdfClean(s).toUpperCase(), PDF_ML, this.y + 9, 9.5, true, PDF_GOLD);
+  this.y += 14; this.line(PDF_ML, this.y, PDF_ML + PDF_CW, this.y, [0.85, 0.8, 0.68], 0.8); this.y += 8;
+};
+PdfDoc.prototype.stats = function(items){
+  var n = items.length, gap = 8, bw = (PDF_CW - gap * (n - 1)) / n, bh = 50, self = this;
+  this.need(bh + 6);
+  items.forEach(function(it, i){
+    var x = PDF_ML + i * (bw + gap); self.rect(x, self.y, bw, bh, PDF_SOFT, [0.9, 0.87, 0.78]);
+    self.put(it[0], x + 8, self.y + 22, 15, true, PDF_NAVY);
+    self.wrap(it[1], 7.5, false, bw - 14).slice(0, 3).forEach(function(l, k){ self.put(l, x + 8, self.y + 33 + k * 8.5, 7.5, false, PDF_GRAY); });
+  });
+  this.y += bh + 8;
+};
+PdfDoc.prototype.table = function(cols, rows){
+  var self = this, size = 8.5, lead = 11, padX = 5, padY = 4, x0 = PDF_ML, xs = [], acc = x0, widths = cols.map(function(c){ return c.w * PDF_CW; });
+  widths.forEach(function(w){ xs.push(acc); acc += w; });
+  function header(){ self.need(22); self.rect(x0, self.y, PDF_CW, 18, PDF_NAVY, null); cols.forEach(function(c, i){ self.put(pdfClean(c.h).toUpperCase(), xs[i] + padX, self.y + 12, 6.8, true, [0.95, 0.88, 0.69]); }); self.y += 18; }
+  header();
+  rows.forEach(function(row){
+    var cells = row.map(function(c, i){ return self.wrap(c, size, false, widths[i] - padX * 2); });
+    var nl = Math.max.apply(null, cells.map(function(l){ return l.length; })), rh = nl * lead + padY * 2;
+    if (self.y + rh > PDF_PH - PDF_MB) { self.newPage(); header(); }
+    cells.forEach(function(ls, i){ ls.forEach(function(l, k){ if (l) self.put(l, xs[i] + padX, self.y + padY + size + k * lead - 1, size, false, PDF_INK); }); });
+    self.y += rh; self.line(x0, self.y, x0 + PDF_CW, self.y, [0.88, 0.85, 0.78], 0.5);
+  });
+  this.y += 6;
+};
+/* gráfico do peso por semana, com marcas nas trocas de dose ou de caneta */
+PdfDoc.prototype.pesoChart = function(v, marcas){
+  var H = 110, x0 = PDF_ML + 34, w = PDF_CW - 44, self = this; this.need(H + 40);
+  var top = this.y + 8, ps = v.map(pesoNum), mn = Math.min.apply(null, ps), mx = Math.max.apply(null, ps); if (mx === mn) { mx += 1; mn -= 1; }
+  function X(i){ return x0 + (v.length === 1 ? w / 2 : i * w / (v.length - 1)); }
+  function Y(p){ return top + (mx - p) / (mx - mn) * H; }
+  [mx, (mx + mn) / 2, mn].forEach(function(g){ self.line(x0, Y(g), x0 + w, Y(g), [0.9, 0.88, 0.82], 0.5); self.put(numBR(g, 1), PDF_ML, Y(g) + 3, 7, false, PDF_GRAY); });
+  var o = pdfCol(PDF_GREEN) + ' RG 1.8 w ' + pdfNum(X(0)) + ' ' + pdfNum(this.py(Y(ps[0]))) + ' m ';
+  for (var i = 1; i < v.length; i++) o += pdfNum(X(i)) + ' ' + pdfNum(this.py(Y(ps[i]))) + ' l ';
+  this.cur.push(o + 'S');
+  v.forEach(function(r, i){ self.rect(X(i) - 2, Y(ps[i]) - 2, 4, 4, PDF_GOLD, null); });
+  marcas.forEach(function(m){
+    var idx = v.indexOf(m.rec); if (idx < 0) return; var x = X(idx);
+    self.line(x, top - 4, x, top + H, PDF_NAVY, 0.7); self.rect(x - 6, top - 14, 12, 11, PDF_NAVY, null); self.put(String(m.n), x - (m.n > 9 ? 4.2 : 2.2), top - 5.5, 7.5, true, [0.95, 0.88, 0.69]);
+  });
+  [0, v.length - 1].forEach(function(k, idx){ if (idx > 0 && k === 0) return; var lb = fmtData(v[k].data); self.put(lb, X(k) - (k === v.length - 1 && k > 0 ? pdfW(lb, 7, false) : 0), top + H + 12, 7, false, PDF_GRAY); });
+  this.y = top + H + 20;
+};
+PdfDoc.prototype.build = function(){
+  var n = this.pages.length, objs = [], i;
+  this.pages.forEach(function(p, k){ p.push('BT /F1 7.5 Tf ' + pdfCol(PDF_GRAY) + ' rg ' + pdfNum(PDF_ML) + ' 28 Td ' + pdfStr('App Canetas  ·  página ' + (k + 1) + ' de ' + n + '  ·  Registro pessoal, sem valor de diagnóstico') + ' Tj ET'); });
+  objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  var kids = []; for (i = 0; i < n; i++) kids.push((5 + i * 2) + ' 0 R');
+  objs[2] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>';
+  objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  this.pages.forEach(function(p, k){
+    var pid = 5 + k * 2, cid = pid + 1, stream = p.join('\n');
+    objs[pid] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PDF_PW + ' ' + PDF_PH + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + cid + ' 0 R >>';
+    objs[cid] = '<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream';
+  });
+  var out = '%PDF-1.4\n%' + String.fromCharCode(0xE2, 0xE3, 0xCF, 0xD3) + '\n', offs = [];
+  for (i = 1; i < objs.length; i++) { offs[i] = out.length; out += i + ' 0 obj\n' + objs[i] + '\nendobj\n'; }
+  var xr = out.length; out += 'xref\n0 ' + objs.length + '\n0000000000 65535 f \n';
+  for (i = 1; i < objs.length; i++) out += ('0000000000' + offs[i]).slice(-10) + ' 00000 n \n';
+  out += 'trailer\n<< /Size ' + objs.length + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF';
+  var bytes = new Uint8Array(out.length); for (i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  return bytes;
+};
+function pdfRelatorio(){
+  var d = new PdfDoc(), r = resumoDados(), nome = nomeRel(), st = statusDose(), mm = marcasMudanca();
+  d.put('RELATÓRIO DE ACOMPANHAMENTO', PDF_ML, d.y + 8, 8, true, PDF_GOLD); d.y += 16;
+  d.text((nome ? nome + ' · ' : '') + 'App Canetas', {size: 21, bold: true, col: PDF_NAVY, gap: 2});
+  d.text('Gerado em ' + fmtData(hojeISO()), {size: 8.5, col: PDF_GRAY, gap: 6});
+  d.h('Resumo');
+  d.stats([[String(r.semanas), 'semanas registradas'], [r.ini !== null ? numBR(r.ini, 1) + ' kg' : '–', 'peso inicial'], [r.atu !== null ? numBR(r.atu, 1) + ' kg' : '–', 'peso atual'], [r.dif !== null && r.pesos.length > 1 ? sinal(r.dif) + ' kg' : '–', 'variação do peso']]);
+  var info = [];
+  if (r.caneta || r.dose) info.push('Caneta e dose atual: ' + [r.caneta, r.dose].filter(function(x){ return x; }).join(', ') + '.');
+  if (S.ultima) info.push('Última aplicação em ' + fmtData(S.ultima) + (st ? '; próxima em ' + st.quando + ' (' + st.texto + ')' : '') + '.');
+  if (info.length) d.text(info.join(' '), {size: 9.5, bold: true, col: PDF_NAVY});
+  if (r.pesos.length > 1) { d.h('Evolução do peso'); d.pesoChart(r.pesos, mm); if (mm.length) d.text('Os números no gráfico marcam trocas de dose ou de caneta (lista abaixo).', {size: 7.8, col: PDF_GRAY}); }
+  if (S.diario.length) {
+    d.h('Diário de doses, peso e sintomas');
+    d.table([{h: 'Sem.', w: .07}, {h: 'Data', w: .12}, {h: 'Caneta', w: .14}, {h: 'Dose', w: .12}, {h: 'Local', w: .17}, {h: 'Peso', w: .1}, {h: 'Sintomas e observações', w: .28}],
+      S.diario.slice(-40).map(function(x, i){ return [String(S.diario.length > 40 ? S.diario.length - 40 + i + 1 : i + 1), fmtData(x.data), x.caneta || '–', x.dose || '–', x.local || '–', pesoNum(x) !== null ? numBR(pesoNum(x), 1) + ' kg' : '–', x.sint || '']; }));
+  }
+  if (mm.length) { d.h('Mudanças de dose e de caneta'); mm.forEach(function(x){ d.text('•  ' + x.n + '.  ' + fmtData(x.data) + ': ' + x.texto, {size: 9, gap: 2}); }); }
+  var ml = mesLinhas();
+  if (ml.length) { d.h('Proteína e água (mês atual)'); ml.forEach(function(x){ d.text('•  ' + x, {size: 9, gap: 2}); }); }
+  var us = S.meus.filter(function(m){ return m.produto && m.produto.trim(); });
+  if (us.length) {
+    d.h('O que eu uso (suplementos e medicações)');
+    d.table([{h: 'Produto', w: .28}, {h: 'Dose', w: .18}, {h: 'Horário', w: .16}, {h: 'Início', w: .14}, {h: 'Para quê', w: .24}], us.map(function(m){ return [m.produto, m.dose || '–', m.horario || '–', m.inicio || '–', m.motivo || '–']; }));
+  }
+  d.h('Perguntas para levar à consulta');
+  ['A minha dose está adequada? Devo manter, subir ou reduzir?', 'Os efeitos que sinto (náusea, intestino, refluxo, queda de cabelo) estão dentro do esperado?', 'Estou comendo proteína suficiente? Como organizar o treino de força?', 'Preciso de exames ou de ajuste em outros medicamentos?', 'Qual é o plano para manter o resultado quando eu parar?'].forEach(function(q){ d.text('•  ' + q, {size: 9, gap: 2}); });
+  d.y += 10; d.need(60);
+  d.text('Importante: este relatório é um registro pessoal feito por você e tem finalidade educativa e informativa. Ele não é um diagnóstico e não substitui consulta, avaliação clínica ou orientação individualizada. Medicamento só com prescrição e acompanhamento médico.', {size: 7.8, col: PDF_GRAY, gap: 3});
+  d.text('App Canetas · por Dra. Patrícia Miranda · @patriciamirandamed', {size: 7.8, col: PDF_GRAY});
+  return d.build();
+}
+function pdfBaixar(){
+  try {
+    var bytes = pdfRelatorio(), nome = 'relatorio-canetas-' + hojeISO() + '.pdf', blob = new Blob([bytes], {type: 'application/pdf'}), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = nome; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 4000);
+    aviso('PDF gerado: ' + nome);
+  } catch (x) { aviso('Não foi possível gerar o PDF. Use Imprimir e escolha Salvar como PDF.'); }
+}
 function exportar(){
   var cab = ['Semana','Data','Caneta','Dose','Local','Peso (kg)','Sintomas'];
   var linhas = S.diario.map(function(r, i){ return [i + 1, fmtData(r.data), r.caneta || '', r.dose, r.local, String(r.peso).replace('.', ','), r.sint]; });
