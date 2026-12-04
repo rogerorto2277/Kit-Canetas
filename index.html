@@ -210,6 +210,20 @@ h3{font-size:1.1rem;margin:1.3rem 0 .5rem}
 .leg{display:flex;gap:14px;font-size:.72rem;color:var(--suave);margin-top:6px}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 
+.alim-g{margin:14px 0 6px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.alim{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--borda);background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;cursor:pointer;text-align:left;min-height:48px;font-family:inherit;color:var(--pet)}
+.alim span{flex:1;display:flex;flex-direction:column;gap:1px}
+.alim b{font-size:.92rem}
+.alim small{font-size:.76rem;color:var(--suave)}
+.alim em{font-style:normal;font-weight:800;font-size:.95rem;color:var(--esm)}
+.alim i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--pet);color:var(--ouro-c);display:flex;align-items:center;justify-content:center;font-weight:700}
+.alim:active{background:var(--ouro-s)}
+.alim-dia{background:var(--ouro-s);border:1px solid rgba(200,162,83,.45);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.alim-reg{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.88rem}
+.alim-reg span{flex:1}
+.alim-reg small{color:var(--suave)}
+.alim-reg button{width:30px;height:30px;border-radius:50%;border:1px solid var(--borda);background:#fff;color:var(--al-t);font-size:1.1rem;cursor:pointer}
+
 /* resumo do mês e marcas do gráfico */
 .mes ul{margin:8px 0 0;padding-left:1.1rem;font-size:.9rem}
 .mes li{margin-bottom:5px}
@@ -540,11 +554,83 @@ function baixarArquivo(nome, tipo, conteudo, titulo){
 }
 
 /* ============================== PROTEÍNA E ÁGUA ============================== */
+var ALIM = [
+  {g:'Carnes', l:[
+    {id:'frango', n:'Frango grelhado (peito)', por:'100 g', p:31},
+    {id:'coxa', n:'Frango grelhado (coxa, sem pele)', por:'100 g', p:26},
+    {id:'bovina', n:'Carne bovina grelhada', por:'100 g', p:30},
+    {id:'moida', n:'Carne moída cozida', por:'100 g', p:26},
+    {id:'porco', n:'Lombo de porco assado', por:'100 g', p:27},
+    {id:'peru', n:'Peito de peru (fatiado)', por:'2 fatias, 40 g', p:7}]},
+  {g:'Peixes e frutos do mar', l:[
+    {id:'peixe', n:'Peixe grelhado (tilápia)', por:'100 g', p:26},
+    {id:'salmao', n:'Salmão grelhado', por:'100 g', p:25},
+    {id:'atum', n:'Atum em lata, ao natural', por:'100 g', p:26},
+    {id:'sardinha', n:'Sardinha em lata', por:'100 g', p:24},
+    {id:'camarao', n:'Camarão cozido', por:'100 g', p:24}]},
+  {g:'Ovos', l:[
+    {id:'ovo', n:'Ovo cozido', por:'1 unidade', p:6},
+    {id:'clara', n:'Clara de ovo', por:'1 unidade', p:4}]},
+  {g:'Leite e derivados', l:[
+    {id:'grego', n:'Iogurte grego natural', por:'1 pote, 170 g', p:15},
+    {id:'iogurte', n:'Iogurte natural', por:'1 pote, 170 g', p:6},
+    {id:'leite', n:'Leite', por:'1 copo, 200 mL', p:6},
+    {id:'queijo', n:'Queijo minas frescal', por:'1 fatia, 30 g', p:5},
+    {id:'cottage', n:'Queijo cottage', por:'100 g', p:11},
+    {id:'mussarela', n:'Queijo mussarela', por:'1 fatia, 30 g', p:6},
+    {id:'ricota', n:'Ricota', por:'1 fatia, 40 g', p:5}]},
+  {g:'Feijões, grãos e soja', l:[
+    {id:'feijao', n:'Feijão cozido', por:'1 concha, 100 g', p:5},
+    {id:'lentilha', n:'Lentilha cozida', por:'100 g', p:6},
+    {id:'grao', n:'Grão-de-bico cozido', por:'100 g', p:8},
+    {id:'tofu', n:'Tofu firme', por:'100 g', p:10},
+    {id:'edamame', n:'Edamame (soja verde) cozido', por:'100 g', p:11},
+    {id:'leitesoja', n:'Leite de soja', por:'1 copo, 200 mL', p:6},
+    {id:'quinoa', n:'Quinoa cozida', por:'100 g', p:4},
+    {id:'aveia', n:'Aveia em flocos', por:'3 colheres de sopa, 30 g', p:4}]},
+  {g:'Castanhas e sementes', l:[
+    {id:'amendoim', n:'Amendoim', por:'1 punhado, 30 g', p:8},
+    {id:'caju', n:'Castanha-de-caju', por:'1 punhado, 30 g', p:5},
+    {id:'pasta', n:'Pasta de amendoim', por:'1 colher de sopa, 15 g', p:4},
+    {id:'chia', n:'Chia', por:'1 colher de sopa, 12 g', p:2}]},
+  {g:'Suplementos', l:[
+    {id:'whey', n:'Whey protein', por:'1 scoop, 30 g', p:24},
+    {id:'vegetal', n:'Proteína vegetal em pó', por:'1 scoop, 30 g', p:21}]}
+];
+var ALIM_MAP = {}; ALIM.forEach(function(g){ g.l.forEach(function(a){ ALIM_MAP[a.id] = a; }); });
+function addAlimento(d, id){
+  var a = ALIM_MAP[id]; if (!a) return;
+  var r = S.dias[d] || (S.dias[d] = {p: 0, a: 0});
+  r.p = Math.min(600, (r.p || 0) + a.p); (r.it = r.it || []).push(id); salvar();
+}
+function tirarAlimento(d, id){
+  var r = S.dias[d], a = ALIM_MAP[id]; if (!r || !a || !r.it) return;
+  var i = r.it.lastIndexOf(id); if (i < 0) return;
+  r.it.splice(i, 1); r.p = Math.max(0, (r.p || 0) - a.p);
+  if (!r.it.length) delete r.it;
+  if (!r.p && !r.a) delete S.dias[d];
+  salvar();
+}
+function cardAlimentos(r){
+  var cont = {}, ordem = [];
+  (r.it || []).forEach(function(id){ if (!ALIM_MAP[id]) return; if (!cont[id]) { cont[id] = 0; ordem.push(id); } cont[id]++; });
+  var hoje = ordem.length ? '<div class="alim-dia"><b>Registrado neste dia</b>' + ordem.map(function(id){
+    var a = ALIM_MAP[id], n = cont[id];
+    return '<div class="alim-reg"><span>' + (n > 1 ? n + ' × ' : '') + esc(a.n) + ' <small>(' + esc(a.por) + ')</small></span><b>' + numBR(a.p * n) + ' g</b><button data-fdel="' + id + '" aria-label="Tirar um ' + esc(a.n) + '">−</button></div>';
+  }).join('') + '</div>' : '';
+  return '<div class="card"><h3 style="margin-top:0">Quanto tem de proteína</h3><p class="sub" style="margin:0 0 10px">Toque no alimento para somar a porção ao seu dia. Os valores são médias de tabelas de composição de alimentos; o rótulo da sua marca pode variar.</p>' + hoje +
+    ALIM.map(function(g){
+      return '<p class="alim-g">' + esc(g.g) + '</p>' + g.l.map(function(a){
+        return '<button class="alim" data-food="' + a.id + '"><span><b>' + esc(a.n) + '</b><small>' + esc(a.por) + '</small></span><em>' + a.p + ' g</em><i>+</i></button>';
+      }).join('');
+    }).join('') + '</div>';
+}
 var DIA_SEL = hojeISO();
 function regDia(d){ return S.dias[d] || {p: 0, a: 0}; }
 function mudarDia(d, campo, valor){
   var r = S.dias[d] || (S.dias[d] = {p: 0, a: 0}), max = campo === 'p' ? 600 : 10000;
   r[campo] = Math.max(0, Math.min(max, Math.round(valor)));
+  if (campo === 'p' && !r.p) delete r.it;
   if (!r.p && !r.a) delete S.dias[d];
   salvar();
 }
@@ -576,6 +662,7 @@ function telaHoje(){
     '<div class="campos"><label class="l">Ajustar o total do dia (g)<input type="number" inputmode="numeric" min="0" max="600" data-dia="p" value="' + (r.p || '') + '" placeholder="0"></label></div></div>' +
   '<div class="card"><h3 style="margin-top:0">Água</h3>' + medidor('a', 'Água', 'mL', r.a, [200, 300, 500]) +
     '<div class="campos"><label class="l">Ajustar o total do dia (mL)<input type="number" inputmode="numeric" min="0" max="10000" step="50" data-dia="a" value="' + (r.a || '') + '" placeholder="0"></label></div></div>' +
+  cardAlimentos(r) +
   '<div class="card"><h3 style="margin-top:0">Últimos 7 dias</h3>' + seteDias() + '</div>' +
   '<div class="card ouro"><h3 style="margin-top:0">Minhas metas</h3><p style="margin:0 0 10px;font-size:.88rem;color:var(--suave)">A meta é definida pela sua <b>médica ou nutricionista</b>. O app não calcula nem recomenda quantidades. Se você não tiver uma meta, deixe em branco: o app apenas soma o que você registrar.</p>' +
     '<div class="campos"><label>Proteína (g por dia)<input type="number" inputmode="numeric" min="0" max="600" data-meta="p" value="' + esc(S.meta.p) + '" placeholder="ex.: 100"></label>' +
@@ -867,6 +954,10 @@ tela.addEventListener('click', function(e){
   }
   if (id === 'd-ant') { DIA_SEL = somaDias(DIA_SEL, -1); desenhar(); }
   if (id === 'd-prox' && DIA_SEL < hojeISO()) { DIA_SEL = somaDias(DIA_SEL, 1); desenhar(); }
+  b = t.closest('[data-food]');
+  if (b) { addAlimento(DIA_SEL, b.getAttribute('data-food')); var y1 = window.pageYOffset; desenhar(); window.scrollTo(0, y1); return; }
+  b = t.closest('[data-fdel]');
+  if (b) { tirarAlimento(DIA_SEL, b.getAttribute('data-fdel')); var y2 = window.pageYOffset; desenhar(); window.scrollTo(0, y2); return; }
   b = t.closest('[data-add]');
   if (b) { var pa = b.getAttribute('data-add').split(':'); mudarDia(DIA_SEL, pa[0], regDia(DIA_SEL)[pa[0]] + (+pa[1])); var y0 = window.pageYOffset; desenhar(); window.scrollTo(0, y0); return; }
   if (id === 'btn-limpar') { S.checks = {}; salvar(); desenhar(); }
